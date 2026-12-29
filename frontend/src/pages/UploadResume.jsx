@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Navigate } from "react-router-dom";
 import axios from "axios";
@@ -10,7 +11,6 @@ function UploadResume() {
   const [analysis, setAnalysis] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Login nahi hai to Login page par bhejo
   if (!token) {
     return <Navigate to="/login" replace />;
   }
@@ -32,8 +32,13 @@ function UploadResume() {
       setLoading(true);
 
       const response = await axios.post(
-        "http://https://ai-resume-anylizer-1.onrender.com/upload-resume",
-        formData
+        "https://ai-resume-anylizer-1.onrender.com/upload-resume",
+        formData,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
       );
 
       console.log(response.data);
@@ -44,29 +49,32 @@ function UploadResume() {
         "analysis",
         JSON.stringify(response.data.analysis)
       );
+
       const oldHistory = JSON.parse(
-  localStorage.getItem("resumeHistory") || "[]"
-);
+        localStorage.getItem("resumeHistory") || "[]"
+      );
 
-oldHistory.push({
-  date: new Date().toLocaleString(),
-  analysis: response.data.analysis,
-});
+      oldHistory.push({
+        date: new Date().toLocaleString(),
+        analysis: response.data.analysis,
+      });
 
-localStorage.setItem(
-  "resumeHistory",
-  JSON.stringify(oldHistory)
-);
+      localStorage.setItem(
+        "resumeHistory",
+        JSON.stringify(oldHistory)
+      );
+
       alert("Resume Uploaded Successfully ✅");
 
       window.location.href = "/dashboard";
 
     } catch (error) {
-      console.log(error);
+      console.log("Upload Error:", error.response?.data || error.message);
 
       alert(
         error.response?.data?.detail || "Upload Failed"
       );
+
     } finally {
       setLoading(false);
     }
@@ -81,7 +89,6 @@ localStorage.setItem(
         style={{ maxWidth: "650px" }}
       >
         <div className="card shadow p-4">
-
           <h2 className="text-center mb-4">
             Upload Resume
           </h2>
@@ -111,25 +118,18 @@ localStorage.setItem(
             onClick={handleUpload}
             disabled={loading}
           >
-            {loading
-              ? "Uploading..."
-              : "Upload Resume"}
+            {loading ? "Uploading..." : "Upload Resume"}
           </button>
 
           {analysis && (
             <div className="alert alert-info mt-4">
               <h4>Resume Analysis</h4>
 
-              <pre
-                style={{
-                  whiteSpace: "pre-wrap",
-                }}
-              >
+              <pre style={{ whiteSpace: "pre-wrap" }}>
                 {analysis}
               </pre>
             </div>
           )}
-
         </div>
       </div>
     </>

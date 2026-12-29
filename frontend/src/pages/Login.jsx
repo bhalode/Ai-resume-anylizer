@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
@@ -12,7 +13,7 @@ function Login() {
   const handleLogin = async () => {
     try {
       const response = await axios.post(
-        "http://https://ai-resume-anylizer-1.onrender.com/login",
+        "https://ai-resume-anylizer-1.onrender.com/login",
         {
           email: email,
           password: password,
@@ -23,19 +24,18 @@ function Login() {
       localStorage.setItem("user", JSON.stringify(response.data.user));
 
       alert("Login Successful");
-
-     navigate("/dashboard");
+      navigate("/dashboard");
     } catch (error) {
-  console.log("FULL ERROR:", error);
+      console.log("FULL ERROR:", error);
 
-  if (error.response) {
-    console.log("Response Data:", error.response.data);
-    console.log("Status:", error.response.status);
-    alert(JSON.stringify(error.response.data));
-  } else {
-    alert(error.message);
-  }
-}
+      if (error.response) {
+        console.log("Response Data:", error.response.data);
+        console.log("Status:", error.response.status);
+        alert(JSON.stringify(error.response.data));
+      } else {
+        alert(error.message);
+      }
+    }
   };
 
   return (

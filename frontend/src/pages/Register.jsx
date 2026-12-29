@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import axios from "axios";
 import Navbar from "../components/Navbar";
@@ -10,7 +11,7 @@ function Register() {
   const handleRegister = async () => {
     try {
       const response = await axios.post(
-        "http://https://ai-resume-anylizer-1.onrender.com/register",
+        "https://ai-resume-anylizer-1.onrender.com/register",
         {
           full_name: name,
           email: email,
@@ -20,8 +21,10 @@ function Register() {
 
       alert(response.data.message);
     } catch (error) {
-      console.log(error);
-      alert("Registration Failed");
+      console.log(error.response?.data || error.message);
+      alert(
+        error.response?.data?.detail || "Registration Failed"
+      );
     }
   };
 
