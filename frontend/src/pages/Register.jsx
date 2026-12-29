@@ -10,7 +10,7 @@ function Register() {
   const handleRegister = async () => {
     try {
       const response = await axios.post(
-        "http://127.0.0.1:8000/register",
+        "http://https://ai-resume-anylizer-1.onrender.com/register",
         {
           full_name: name,
           email: email,
